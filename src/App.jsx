@@ -11,6 +11,7 @@ import GameBoard from './components/GameBoard';
 import Results from './components/Results';
 import History from './components/History';
 import AdminPanel from './components/AdminPanel';
+import Ranking from './components/Ranking';
 import { obtenerPartida } from './services/partidaService'; // [FIX 2]
 import { jugadorSigueEnPartida } from './services/partidaUtils';
 export default function App() {
@@ -193,6 +194,18 @@ export default function App() {
                     Historial Global
                   </button>
                 </li>
+                <li className="navbar__item"> {/* Ranking global de jugadores */}
+                  <button
+                    type="button"
+                    className={`navbar__link ${currentView === 'ranking' ? 'navbar__link--active' : ''}`}
+                    onClick={() => {
+                      clearError();
+                      setCurrentView('ranking');
+                    }}
+                  >
+                    🏆 Ranking
+                  </button>
+                </li>
                 <li className="navbar__item"> {/* Panel de administrador (para crear preguntas) */}
                   <button
                     type="button"
@@ -302,6 +315,10 @@ export default function App() {
             )}
             {/* Muestra el componente historial / TO DO */}
             {currentView === 'history' && <History onError={showError} />}
+            {/* Muestra el ranking global de jugadores */}
+            {currentView === 'ranking' && (
+              <Ranking playerName={playerName} onError={showError} />
+            )}
             {/* Muestra el componente admin en panel admin */}
             {currentView === 'admin' && (
               <AdminPanel

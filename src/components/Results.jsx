@@ -1,6 +1,7 @@
 // src/components/Results.jsx
 import React, { useEffect, useState, useRef } from 'react';
 import { obtenerResultadosPartida } from '../services/partidaService';
+import RevisionPartida from './RevisionPartida';
 
 import '../styles/Results.css';
 
@@ -142,6 +143,9 @@ export default function Results({ partida, session, onBackToMenu, onError }) {
           </tbody>
         </table>
       </div>
+
+      {/* Detalle de respuestas guardado en la base de datos (lista enlazada / pila en el servidor) */}
+      {partida?.id && <RevisionPartida partidaId={partida.id} onError={onError} />}
 
       <footer className="results__footer">
         <button

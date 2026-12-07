@@ -5,6 +5,7 @@ import {
   crearPregunta,
   eliminarPregunta
 } from '../services/preguntaService';
+import EstructurasPanel from './EstructurasPanel';
 import '../styles/Admin.css';
 
 export default function AdminPanel({
@@ -448,6 +449,13 @@ export default function AdminPanel({
           </div>
         </article>
       </div>
+
+      {/* Estado de las estructuras de datos del servidor (tabla hash, árbol, cola) y preguntas más falladas */}
+      <EstructurasPanel
+        adminKey={(keyInput || adminKey).trim()}
+        connected={connected}
+        onError={onError}
+      />
     </section>
   );
 }
