@@ -1,0 +1,122 @@
+/* ==========================================================================
+   PANTALLA DE INGRESO / APODO (.login)
+   ========================================================================== */
+.login {
+  width: 100%;
+  max-width: 480px;
+  margin: 2.25rem auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem 2rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.login::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--brand-gradient);
+}
+
+.login__header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.login__icon {
+  font-size: 2.75rem;
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+.login__title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.login__subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.login__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.login__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.login__input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.login__input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+.login__button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--brand-ring);
+  transition: all var(--transition-fast);
+}
+
+.login__button:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--brand-ring);
+}
+
+@media (max-width: 640px) {
+  .login {
+    margin: 1rem auto;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .login__title {
+    font-size: 1.45rem;
+  }
+}

@@ -1,0 +1,576 @@
+/* ==========================================================================
+   7. TABLERO DE JUEGO & TERMÓMETRO DE TIEMPO (.gameboard)
+   ========================================================================== */
+.gameboard__hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 0.875rem 1.25rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Barra de Tiempo / Termómetro (Verde a Rojo) */
+.gameboard__time-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.gameboard__time-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #f59e0b 50%, #ef4444 100%);
+  border-radius: var(--radius-full);
+  transition: width 1s linear;
+}
+
+.gameboard__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gameboard__progress-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.gameboard__progress-count {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.gameboard__turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.375rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.gameboard__turn--my-turn {
+  background-color: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  border: 1px solid var(--brand-primary);
+}
+
+.gameboard__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  background-color: var(--brand-accent-soft);
+  color: var(--brand-accent-text);
+  border: 1px solid var(--brand-accent);
+}
+
+.gameboard__layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.gameboard__stage {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  perspective: 1200px;
+  overflow: hidden;
+}
+/* ==========================================================================
+   MAZO DE CARTAS SUPERIOR, SILUETAS Y TRANSICIÓN 3D DE PREGUNTAS
+   ========================================================================== */
+.gameboard__deck-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.gameboard__deck-slots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+/* Carta individual en el mazo superior (Por defecto: Silueta pendiente) */
+.deck-slot {
+  width: 28px;
+  height: 38px;
+  border-radius: 5px;
+  border: 1.5px dashed var(--border-strong);
+  background-color: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  opacity: 0.55;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease,
+              border-color 0.3s ease,
+              opacity 0.3s ease;
+}
+
+/* Carta actualmente en juego */
+.deck-slot--current {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--brand-primary);
+  background-color: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 4px 10px var(--brand-ring);
+}
+
+/* Estado 1: Respondida CORRECTAMENTE (Verde) */
+.deck-slot--correct {
+  opacity: 1;
+  border-style: solid;
+  border-color: #059669;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  animation: cardLandInDeck 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Estado 2: Respondida INCORRECTAMENTE (Rojo) */
+.deck-slot--wrong {
+  opacity: 1;
+  border-style: solid;
+  border-color: #dc2626;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  animation: cardLandInDeck 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Estado 3: NO RESPONDIDA / Tiempo agotado (Negro / Gris oscuro) */
+.deck-slot--unanswered {
+  opacity: 1;
+  border-style: solid;
+  border-color: #1e293b;
+  background: linear-gradient(135deg, #475569, #1e293b);
+  color: #e2e8f0;
+  animation: cardLandInDeck 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardLandInDeck {
+  0% {
+    transform: translateY(25px) scale(1.35) rotateY(180deg);
+    opacity: 0.4;
+  }
+  70% {
+    transform: translateY(-4px) scale(1.05) rotateY(0deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotateY(0deg);
+  }
+}
+
+.gameboard__deck-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Contenedor 3D de la tarjeta de pregunta */
+.gameboard__card-flipper {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.gameboard__card-flipper--exit {
+  transform: translateY(-28px) rotateY(90deg) scale(0.94);
+  opacity: 0;
+}
+
+.gameboard__card-flipper--enter {
+  animation: drawCardFlipIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawCardFlipIn {
+  0% {
+    transform: translateY(-35px) rotateY(-90deg) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+/* ==========================================================================
+   PREGUNTA, OPCIONES Y RETROALIMENTACIÓN
+   ========================================================================== */
+.gameboard__question-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.gameboard__category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  background-color: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.gameboard__state-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  background-color: var(--success-soft);
+  color: var(--success-text);
+}
+
+.gameboard__question {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: 1.75rem;
+}
+
+.gameboard__options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.875rem;
+}
+
+.gameboard__option {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  text-align: left;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+}
+
+.gameboard__option:hover:not(.gameboard__option--disabled) {
+  border-color: var(--brand-primary);
+  background-color: var(--brand-primary-soft);
+  transform: translateY(-1px);
+}
+
+.gameboard__option-prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.gameboard__option--correct {
+  border-color: var(--success);
+  background-color: var(--success-soft);
+  color: var(--success-text);
+}
+
+.gameboard__option--correct .gameboard__option-prefix {
+  background-color: var(--success);
+  color: #ffffff;
+}
+
+.gameboard__option--wrong {
+  border-color: var(--danger);
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.gameboard__option--wrong .gameboard__option-prefix {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.gameboard__option--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gameboard__feedback {
+  margin-top: 1.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.gameboard__feedback-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.gameboard__feedback-text {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gameboard__points-earned {
+  color: var(--success-text);
+  font-weight: 700;
+}
+
+.gameboard__auto-advance-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.gameboard__feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.gameboard__feedback-actions .gameboard__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gameboard__button--skip {
+  background-color: var(--brand-accent-soft);
+  border: 1.5px solid var(--brand-accent);
+  color: var(--brand-accent-text);
+}
+
+.gameboard__button--skip:hover:not(:disabled),
+.gameboard__button--skip:focus-visible {
+  background-color: var(--brand-accent);
+  color: var(--brand-accent-contrast);
+}
+/* ==========================================================================
+   SIDEBAR MARCADOR EN VIVO, EXPULSAR, SALIR Y RESPONSIVE
+   ========================================================================== */
+.gameboard__sidebar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.gameboard__sidebar-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.gameboard__scoreboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+.gameboard__score-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+}
+
+.gameboard__score-item--answered {
+  border-left: 3px solid var(--success);
+}
+
+.gameboard__score-item--left {
+  opacity: 0.55;
+}
+
+.gameboard__score-item--left .gameboard__score-name {
+  text-decoration: line-through;
+}
+
+.gameboard__score-name {
+  font-weight: 600;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gameboard__score-status {
+  font-size: 0.85rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.gameboard__score-points {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--brand-primary);
+  font-size: 0.825rem;
+}
+
+.gameboard__kick-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: all var(--transition-fast);
+}
+
+.gameboard__kick-button:hover:not(:disabled),
+.gameboard__kick-button:focus-visible {
+  background-color: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.gameboard__kick-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gameboard__leave-button {
+  width: 100%;
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.875rem;
+  background-color: var(--bg-surface);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  transition: all var(--transition-fast);
+}
+
+.gameboard__leave-button:hover:not(:disabled),
+.gameboard__leave-button:focus-visible {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.gameboard__leave-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .gameboard__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gameboard__sidebar {
+    order: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .gameboard__hud {
+    padding: 0.75rem 1rem;
+    gap: 0.65rem;
+  }
+
+  .gameboard__stage {
+    padding: 1.15rem;
+  }
+
+  .gameboard__question {
+    font-size: 1.125rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .gameboard__options {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .gameboard__feedback {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gameboard__kick-button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .gameboard__feedback-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .gameboard__feedback-actions .gameboard__button {
+    width: 100%;
+  }
+}

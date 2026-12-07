@@ -1,0 +1,222 @@
+/* ==========================================================================
+   6. SALA DE ESPERA / LOBBY (.lobby)
+   ========================================================================== */
+.lobby {
+  max-width: 680px;
+  margin: 0 auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.lobby__header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.lobby__room-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  background-color: var(--brand-primary-soft);
+  border: 1.5px dashed var(--brand-primary);
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.25rem;
+}
+
+.lobby__room-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.lobby__room-code {
+  font-family: var(--font-mono);
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  color: var(--brand-primary);
+}
+
+.lobby__title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 0.85rem;
+}
+
+.lobby__meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.lobby__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background-color: var(--bg-subtle);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.825rem;
+}
+
+.lobby__meta-term {
+  color: var(--text-secondary);
+}
+
+.lobby__meta-desc {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+/* ==========================================================================
+   JUGADORES EN SALA Y EXPULSIÓN
+   ========================================================================== */
+.lobby__players-section {
+  padding: 1.5rem 0;
+}
+
+.lobby__players-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lobby__subtitle {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lobby__counter {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  background-color: var(--brand-primary-soft);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.lobby__player-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.lobby__player-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.lobby__player-item--host {
+  background-color: var(--brand-accent-soft);
+  border-color: var(--brand-accent);
+}
+
+.lobby__player-name {
+  margin-right: auto;
+  font-weight: 600;
+  font-size: 0.925rem;
+}
+
+.lobby__player-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.lobby__player-item--host .lobby__player-badge {
+  color: var(--brand-accent-text);
+}
+
+.lobby__button--kick {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: all var(--transition-fast);
+}
+
+.lobby__button--kick:hover:not(:disabled),
+.lobby__button--kick:focus-visible {
+  background-color: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.lobby__button--kick:disabled,
+.lobby__button--leave:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+/* ==========================================================================
+   PIE DE LOBBY Y RESPONSIVE
+   ========================================================================== */
+.lobby__footer {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.lobby__status-msg {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lobby__actions {
+  display: flex;
+  gap: 0.875rem;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lobby__button--leave {
+  background-color: var(--bg-surface);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+@media (max-width: 640px) {
+  .lobby {
+    padding: 1.25rem;
+  }
+
+  .lobby__button--kick {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

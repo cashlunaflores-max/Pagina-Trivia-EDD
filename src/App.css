@@ -1,0 +1,222 @@
+/* ==========================================================================
+   3. CONTENEDOR PRINCIPAL Y ALERTAS
+   ========================================================================== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app__main {
+  flex: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3.5rem;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.15rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.5rem;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.alert--error {
+  background-color: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.alert--info {
+  background-color: var(--brand-primary-soft);
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+
+.alert--info .alert__status,
+.alert--info .alert__message,
+.alert--info .alert__close {
+  color: inherit;
+}
+
+.alert__status {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.alert__message {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alert__close {
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   4. FORMULARIOS, INPUTS Y BOTONES
+   ========================================================================== */
+.menu__input,
+.menu__select,
+.practice__select,
+.practice__input,
+.admin__input,
+.admin__select,
+.admin__textarea {
+  width: 100%;
+  padding: 0.65rem 0.875rem;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.925rem;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.menu__input:focus,
+.menu__select:focus,
+.practice__select:focus,
+.practice__input:focus,
+.admin__input:focus,
+.admin__select:focus,
+.admin__textarea:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+.menu__input--code {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.menu__button,
+.lobby__button--start,
+.lobby__button--leave,
+.gameboard__button,
+.results__button,
+.practice__button,
+.history__button,
+.admin__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.925rem;
+  transition: all var(--transition-fast);
+}
+
+.menu__button--primary,
+.lobby__button--start,
+.gameboard__button--next,
+.results__button--primary,
+.practice__button,
+.admin__button--submit,
+.admin__button--auth {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--brand-ring);
+}
+
+.menu__button--primary:hover,
+.lobby__button--start:hover,
+.gameboard__button--next:hover,
+.results__button--primary:hover,
+.practice__button:hover,
+.admin__button--submit:hover,
+.admin__button--auth:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--brand-ring);
+}
+
+.menu__button--secondary {
+  background-color: var(--brand-accent);
+  color: var(--brand-accent-contrast);
+  font-weight: 700;
+  box-shadow: 0 4px 12px var(--accent-ring);
+}
+
+.menu__button--secondary:hover {
+  background-color: var(--brand-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   12. RESPONSIVE DESIGN
+   ========================================================================== */
+@media (min-width: 1400px) {
+  .app__main {
+    max-width: 1480px;
+    padding: 2.5rem 2.25rem 3.5rem;
+    font-size: 1.08rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1920px) {
+  .app__main {
+    max-width: 1520px;
+    padding: 3rem 2.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+@media (max-width: 900px) {
+  .menu__grid,
+  .gameboard__layout,
+  .admin__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gameboard__sidebar {
+    order: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .app__main {
+    padding: 1.25rem 0.875rem 2.5rem;
+  }
+
+  .menu__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .menu__card {
+    min-width: 0;
+  }
+
+  .menu__input--code {
+    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+  }
+
+  .menu__radio-group,
+  .gameboard__options,
+  .practice__options,
+  .admin__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

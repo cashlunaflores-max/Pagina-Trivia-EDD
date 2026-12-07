@@ -1,0 +1,128 @@
+/* src/styles/ConfirmDialog.css */
+/* Archivo NUEVO. Los colores están en variables locales (--cd-*) con valores para modo claro y oscuro.
+   Si prefieres usar las variables de color de tu proyecto, cambia solo esas variables. */
+
+.confirm-dialog__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  animation: confirm-dialog-fade 0.15s ease-out;
+}
+
+.confirm-dialog {
+  --cd-bg: #ffffff;
+  --cd-text: #1f2937;
+  --cd-muted: #4b5563;
+  --cd-border: #e5e7eb;
+  --cd-danger: #dc2626;
+  --cd-danger-hover: #b91c1c;
+
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--cd-border);
+  background: var(--cd-bg);
+  color: var(--cd-text);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  animation: confirm-dialog-pop 0.18s ease-out;
+}
+
+[data-theme='dark'] .confirm-dialog {
+  --cd-bg: #1e293b;
+  --cd-text: #f1f5f9;
+  --cd-muted: #cbd5e1;
+  --cd-border: #334155;
+  --cd-danger: #ef4444;
+  --cd-danger-hover: #dc2626;
+}
+
+.confirm-dialog__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.confirm-dialog__message {
+  margin: 0 0 1.25rem;
+  line-height: 1.5;
+  color: var(--cd-muted);
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.confirm-dialog__button {
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.confirm-dialog__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.confirm-dialog__button--cancel {
+  border: 1.5px solid var(--cd-border);
+  background: transparent;
+  color: var(--cd-text);
+}
+
+.confirm-dialog__button--cancel:hover:not(:disabled) {
+  background: rgba(100, 116, 139, 0.15);
+}
+
+.confirm-dialog__button--confirm {
+  border: 1.5px solid var(--cd-danger);
+  background: var(--cd-danger);
+  color: #ffffff;
+}
+
+.confirm-dialog__button--confirm:hover:not(:disabled) {
+  background: var(--cd-danger-hover);
+  border-color: var(--cd-danger-hover);
+}
+
+.confirm-dialog__button:focus-visible {
+  outline: 3px solid rgba(2, 132, 199, 0.55);
+  outline-offset: 2px;
+}
+
+@keyframes confirm-dialog-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes confirm-dialog-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 480px) {
+  .confirm-dialog__actions {
+    flex-direction: column-reverse;
+  }
+  .confirm-dialog__button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-dialog__overlay,
+  .confirm-dialog {
+    animation: none;
+  }
+}

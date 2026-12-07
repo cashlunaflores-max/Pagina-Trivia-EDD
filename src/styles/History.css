@@ -1,0 +1,71 @@
+/* ==========================================================================
+   9. HISTORIAL (.history)
+   ========================================================================== */
+.history__header {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.history__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.history__subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.history__empty {
+  margin: 1rem 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.history__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.history__item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.history__item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.history__match-id {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--brand-primary);
+}
+
+.history__match-type {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.history__match-winner {
+  font-size: 0.925rem;
+}
