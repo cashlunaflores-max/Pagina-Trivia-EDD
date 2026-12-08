@@ -6,10 +6,7 @@ export default defineConfig(({ mode }) => {
   // Lee el archivo .env de la raíz del proyecto web (VITE_API_URL)
   const env = loadEnv(mode, process.cwd(), '');
 
-  // Dirección del backend: el túnel ngrok de la laptop donde corre la API.
-  // Si no hay .env, se asume un backend local en el puerto 8080.
-/*   const target = (env.VITE_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
- */  const target='https://thaw-retool-anywhere.ngrok-free.dev';
+  const target='https://thaw-retool-anywhere.ngrok-free.dev';
 
   return {
     plugins: [react()],
