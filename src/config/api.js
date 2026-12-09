@@ -9,9 +9,8 @@ const EventSourceImpl =
 
 // URL CENTRAL DEL BACKEND
 // Dirección del backend (túnel ngrok de la laptop del servidor). Se define en el archivo .env:
-//   VITE_API_URL=https://tu-dominio.ngrok-free.dev
-export const BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
 
+export const BASE_URL = "https://thaw-retool-anywhere.ngrok-free.dev";
 // En desarrollo pasa por el proxy de Vite para evitar bloqueos CORS
 const API_ORIGIN = import.meta.env.DEV ? window.location.origin : BASE_URL;
 

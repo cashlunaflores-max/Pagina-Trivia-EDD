@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
-    base: '/PaginaTriviaZ/',
+    base: '/Pagina-Trivia-EDD/',
     server: {
       // Permite abrir la página desde otros dispositivos de la misma red (http://IP-de-esta-laptop:5173/PaginaTriviaZ/)
       host: true,
